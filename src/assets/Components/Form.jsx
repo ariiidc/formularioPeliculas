@@ -6,15 +6,6 @@ const Form = ({hacerPelicula}) => {
     watch,
     formState: { errors },
   } = useForm();
-  const ahora = new Date();
-  const anio = ahora.getFullYear();
-  const mes = String(ahora.getMonth() + 1).padStart(2, "0");
-  const dia = String(ahora.getDate()).padStart(2, "0");
-  const hoy = `${anio}-${mes}-${dia}`;
-  const hora = String(ahora.getHours()).padStart(2, "0");
-  const minuto = String(ahora.getMinutes()).padStart(2, "0");
-  const tiempo = `${hora}:${minuto}`;
-  const fechaElegida = watch("fecha");
   return (
     <div className="text-white flex min-h-screen flex-col p-5 justify-center">
       <form
@@ -33,118 +24,65 @@ const Form = ({hacerPelicula}) => {
         <h2 className="text-center text-cyan-700 pb-5 text-2xl font-bold">
           Pide tu película
         </h2>
-        <div className="flex flex-col md:grid grid-cols-2">
+        <div className="flex flex-col">
           <div className="flex flex-col">
             <label className="px-4" htmlFor="nombre">
-              Ingresa tu nombre
+              Ingresa el nombre
             </label>
             <input
               className="bg-gray-900 rounded-xl p-4 m-4 focus:bg-cyan-950"
-              placeholder="Tu nombre"
+              placeholder="Ej: Avengers: End Game"
               id="nombre"
               name="nombre"
               type="text"
               {...register("nombre", {
                 required: "Nombre es obligatorio",
-                minLength: { value: 2, message: "El minimo es 2 caracteres" },
-                maxLength: { value: 15, message: "El maximo es 15 caracteres" },
+                minLength: { value: 1, message: "El minimo es 1 caracteres" },
+                maxLength: { value: 50, message: "El maximo es 50 caracteres" },
               })}
             ></input>
             {errors.nombre && <p>{errors.nombre.message}</p>}
           </div>
           <div className="flex flex-col">
-            <label className="px-4" htmlFor="apellido">
-              Ingresa tu apellido
+            <label className="px-4" htmlFor="descripcion">
+              Ingresa una descripcion
             </label>
             <input
               className="bg-gray-900 rounded-xl p-4 m-4 focus:bg-cyan-950"
-              placeholder="Tu apellido"
-              id="apellido"
-              name="apellido"
-              type="text"
-              {...register("apellido", {
-                required: "Apellido es obligatorio",
+              placeholder="Una breve descripcion"
+              id="descripcion"
+              name="descripcion"
+              type="textarea"
+              {...register("descripcion", {
+                required: "descripcion es obligatorio",
                 minLength: { value: 2, message: "El minimo es 2 caracteres" },
-                maxLength: { value: 15, message: "El maximo es 15 caracteres" },
+                maxLength: { value: 200, message: "El maximo es 200 caracteres" },
               })}
             ></input>
-            {errors.apellido && <p>{errors.apellido.message}</p>}
+            {errors.descripcion && <p>{errors.descripcion.message}</p>}
           </div>
           <div className="flex flex-col">
-            <label className="px-4" htmlFor="email">
-              Ingresa tu email
+            <label className="px-4" htmlFor="genero">
+              Ingresa su genero
             </label>
-            <input
+            <select
               className="bg-gray-900 rounded-xl p-4 m-4 focus:bg-cyan-950"
-              placeholder="Ej: ejemplo@gmail.com"
-              id="email"
-              name="email"
-              type="email"
-              {...register("email", {
-                required: "Email es obligatorio",
-                minLength: { value: 6, message: "El minimo es 6 caracteres" },
-                maxLength: { value: 30, message: "El maximo es 30 caracteres" },
-                pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid email" },
-              })}
-            ></input>
-            {errors.email && <p>{errors.email.message}</p>}
-          </div>
-          <div className="flex flex-col">
-            <label className="px-4" htmlFor="fecha">
-              Ingresa una fecha
-            </label>
-            <input
-              className="bg-gray-900 rounded-xl p-4 m-4 focus:bg-cyan-950 "
-              placeholder="Ej: 35123456"
-              id="fecha"
-              name="fecha"
-              type="date"
-              min={hoy}
-              {...register("fecha", {
-                required: "Elegí una fecha",
-                validate: (fecha) =>
-                  fecha >= hoy || "No podés elegir una fecha pasada",
-              })}
-            ></input>
-            {errors.fecha && <p>{errors.fecha.message}</p>}
-          </div>
-          <div className="flex flex-col">
-            <label className="px-4" htmlFor="hora">
-              Ingresa una Hora
-            </label>
-            <input
-              className="bg-gray-900 rounded-xl p-4 m-4 focus:bg-cyan-950 "
-              placeholder="Ej: 35123456"
-              id="hora"
-              name="hora"
-              type="time"
-              min={fechaElegida === hoy ? tiempo : undefined}
-              {...register("hora", {
-                required: "Elegí una hora",
-                validate: (horaElegida) =>
-                  fechaElegida !== hoy ||
-                  horaElegida >= tiempo ||
-                  "No podés elegir una hora pasada",
-              })}
-            ></input>
-            {errors.hora && <p>{errors.hora.message}</p>}
-          </div>
-          <div className="flex flex-col">
-            <label className="px-4" htmlFor="sintomas">
-              Ingresa los sintomas
-            </label>
-            <input
-              className="bg-gray-900 rounded-xl p-4 m-4 focus:bg-cyan-950"
-              placeholder="Ej: Fiebre"
-              id="sintomas"
-              name="sintomas"
+              id="genero"
+              name="genero"
               type="text"
-              {...register("sintomas", {
-                minLength: { value: 2, message: "El minimo es 2 caracteres" },
-                maxLength: { value: 50, message: "El maximo es 50 caracteres" },
+              {...register("genero", {
+                required: "genero es obligatorio",
               })}
-            ></input>
-            {errors.sintomas && <p>{errors.sintomas.message}</p>}
+            >
+                <option >Terror</option>
+                <option>Comedia</option>
+                <option>Ficcion</option>
+                <option>Accion</option>
+                <option>Drama</option>
+                <option>Romance</option>
+                <option>Infantil</option>
+            </select>
+            {errors.genero && <p>{errors.genero.message}</p>}
           </div>
         </div>
 
