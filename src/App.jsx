@@ -15,15 +15,17 @@ function App() {
   };
   function hacerPelicula(pelicula) {
     const nuevasPeliculas = [...peliculas, pelicula];
-    const existe = peliculas.some((peliculas) => {
-      return peliculas.fecha === pelicula.fecha && peliculas.hora == pelicula.hora;
-    });
+    const existe = peliculas.some(
+  (guardada) =>
+    guardada.nombre.trim().toLowerCase() ===
+    pelicula.nombre.trim().toLowerCase()
+);
     if (existe) {
-      alert("Lo siento, esa película ya está ocupada");
+      alert("Lo siento, esa película ya existe");
     } else {
       setPeliculas(nuevasPeliculas);
       localStorage.setItem("peliculas", JSON.stringify(nuevasPeliculas));
-      alert("Tu película ha sido reservada");
+      alert("Tu película ha sido guardada");
     }
   }
   return (
@@ -32,9 +34,7 @@ function App() {
         <main className="bg-gray-900">
           <section className="w-full flex flex-col md:container mx-auto md:grid grid-cols-2">
             <Form hacerPelicula={hacerPelicula}></Form>
-          </section>
-          <section>
-            <h2  id="peliculas"className="text-center text-white font-bold text-xl my-5">Películas</h2>
+          <div></div>
             <Peliculas peliculas={peliculas} borrarPelicula={borrarPelicula}></Peliculas>
           </section>
         </main>

@@ -3,14 +3,12 @@ const Pelicula = ({ pelicula, borrarPelicula }) => {
     return (
         <li className=" overflow-hidden bg-gray-700 text-white rounded-xl m-5">
             <div className="bg-cyan-700 p-5 text-center flex items-center">
-                <img width="50" className="rounded-full mr-2">
-                </img>
-                <p>Dueño: {pelicula.nombre} {pelicula.apellido}</p>
+                <p>{pelicula.nombre}</p>
               </div>
               <div className="p-5">
-                <p>Fecha: {pelicula.fecha}</p>
-                <p>Hora: {pelicula.hora}</p>
-                <p>Sintomas: {pelicula.sintomas}</p>
+                <p>{pelicula.descripcion}</p>
+                <p>{pelicula.genero}</p>
+                <p></p>
               </div>
               <button
                 onClick={() => {
